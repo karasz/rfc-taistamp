@@ -21,7 +21,7 @@ ACTIONLINT ?= $(call installed_or_run,actionlint,go run $(ACTIONLINT_URL))
 
 # check_tool,<binary>,<install hint>
 check_tool = command -v $(1) >/dev/null 2>&1 || \
-	{ echo "$(1) not found. $(2)"; exit 1; }
+	{ echo "$(1) not found. $(2)" >&2; exit 1; }
 
 # installed_or_run,<binary>,<command>: <binary> when installed, else <command>
 installed_or_run = $(if $(shell command -v $(1) 2>/dev/null),$(1),$(2))
