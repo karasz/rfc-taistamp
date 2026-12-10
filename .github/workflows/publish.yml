@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          # the build takes its name, release or pre-release, from the tags
+          fetch-tags: true
 
       - uses: ./.github/actions/setup-tools
 
